@@ -24,11 +24,29 @@ Alguns componentes já estão prontos para uso, não só de telas prontas, mas t
 
 Vamos primeiro criar uma cena de UI, a configuração pode ser visto na imagem abaixo. O básico que precisamos entender é o uso do **TabContainer** para incluir várias abas, e cada aba é um representa um conjunto de configurações. Cada configuração é organizada em campos dentro de um **GridContainer**. Por fim, na parte inferior, temos botões para aplicar as configurações.
 
-[Colocar imagem aqui]
+![SceneTree1](https://github.com/user-attachments/assets/65f417a0-cf12-465b-a60a-398dd4eca77b)
+![Palco1](https://github.com/user-attachments/assets/c2563b85-0c84-4621-9855-61422bc35b38)
 
-(criar o campo de vsync)
+Primeiro, vamos criar o campo do VSYNC. Tenha certeza que o **GridContainer** tenha o parâmetro **Columns** configurado para dois, e coloque em sequência um **Label**, Seguido de um **Checkbox**.
 
-(acessar o campo do vsync e atualizar na configuração)
+> O Godot disponibiliza mais opções de vsync, além de ligado e desligado, mas para esse exemplo, faremos algo mais simples
+
+![Column](https://github.com/user-attachments/assets/2b421498-490a-4be9-a9f3-aad42e625f65)
+
+![Palco2](https://github.com/user-attachments/assets/49245e39-0185-4b18-bc45-4a90857d43d1)
+![SceneTree2](https://github.com/user-attachments/assets/605a5524-6e7a-4901-8960-ee4ba4bd27e0)
+
+
+Adicionaremos um script ao nosso Vsync, para que toda vez que ele for acionado, a opção do Vsync seja de fato atualizada dentro da central de configurações. A forma mais simples de fazer isso, é sobreescrever o método **_toggled** e escrever o código abaixo:
+
+```gdscript
+func _toggled(toggled_on: bool) -> void:
+	var new_vsync_value : int = DisplayServer.VSYNC_ENABLED \
+	 if toggled_on \
+	 else DisplayServer.VSYNC_DISABLED
+	
+	GameConfig.set_config("Video", "VSync", new_vsync_value, true)
+```
 
 (field sync)
 
