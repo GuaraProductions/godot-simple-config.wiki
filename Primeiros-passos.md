@@ -48,9 +48,62 @@ func _toggled(toggled_on: bool) -> void:
 	GameConfig.set_config("Video", "VSync", new_vsync_value, true)
 ```
 
-(field sync)
+A primeira parte ela é simples, você usa o novo valor do **Checkbox** para saber se o jogo irá ligar ou desligar o Vsync.
 
-(field callable e opcoes de resolucao)
+```gdscript
+	var new_vsync_value : int = DisplayServer.VSYNC_ENABLED \
+	 if toggled_on \
+	 else DisplayServer.VSYNC_DISABLED
+```
 
-(field signal)
+Agora falta explicar a chamada de função que fizemos no final, pois é uma função do plugin.
+
+- GameConfig: É um Autoload que vimos anteriormente
+- "set_config": É a função responsável em atribuir um novo valor para uma das nossas configurações
+
+Os parâmetros dessa função em ordem são:
+
+- O "Manager" na qual queremos enviar a instrução;
+- A Configuração específica que queremos mudar
+- O novo valor que queremos configurar.
+
+Dessa forma, temos um node que configura o Vsync do nosso jogo, de forma simples e intuitiva.
+
+Mas agora, e se quisermos sincronizar o valor do **Checkbox**? Isso é importante, porque toda vez que o nosso jogo for iniciado pela primeira vez, a cena precisa configurar esse valor. Felizmente temos um grupo de nodes que já fazem esse trabalho, que pertence a família "FielSync"
+
+## Field Sync
+
+Os **FieldSync** são nodes que nos ajudam a conectar ao **GameConfig** e sincronizar as modificações de qualquer configuração. Tudo que precisamos fazer para ele funcionar é:
+
+- Adicionar o node como filho do **Checkbox** (ou seja qual node você quer atualizar)
+- Colocar no inspetor qual propriedade sincronizar e como.
+- Pronto as configurações serão sincronizadas.
+
+Temos três possibilidades em como fazer sincronização.
+
+## FieldSyncProperty
+
+Sincroniza uma propriedade do node pai, basta especificar o **ConfigManager**, o nome da configuração e qual propriedade do pai deve ser sincronizada.
+
+![image](https://github.com/user-attachments/assets/04db9bcf-af25-489f-aad9-e6ef47d8cda9)
+
+Este node deve ser usado somente em nodes que a sincronização é um processo direto e não precisa de conversão. Caso contrário, os próximos nodes se tornam necessário.
+
+## FieldSyncCallable
+
+Sincronização da propriedade acontece após a chamada de uma função do node pai. Veja o node **WindowResolution** que usa essa funcionalidade, já que a sincronização dele é um processo que não pode ser feito diretamente sem conversões.
+
+![image](https://github.com/user-attachments/assets/b2c1581f-2a78-4b2e-b63c-4ee185d9dcc6)
+
+## FieldSyncSignal
+
+Um sinal é chamado toda vez que uma propriedade do **GameConfig** é atualizada.
+
+![image](https://github.com/user-attachments/assets/2196e927-9291-4410-8a3b-091e0867c302)
+
+## Conclusão
+
+Com isso, você aprendeu o 80% necessário para usar o plugin. Claro, existe mais coisas importantes para você aprender para poder usar esse plugin efetivamente, mas este tutorial é somente para te iniciar no plugin.
+
+Qualquer dúvida, fique a vontade para mandar issues nesse repositório.
 
