@@ -9,6 +9,7 @@
 * Aspect Ratio
 * Modo de Janela
 * Vsync
+* Scaling Mode (FSR)
 
 # Mapeamento de Entrada (Binding)
 
