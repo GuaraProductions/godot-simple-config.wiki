@@ -9,6 +9,7 @@
 * Aspect Ratio
 * Window Mode
 * Vsync
+* Scaling Mode (FSR)
 
 # Binding
 
